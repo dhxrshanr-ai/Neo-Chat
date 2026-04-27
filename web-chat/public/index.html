@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo Chat | Modern Real-time Communication</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="login-screen" class="screen">
+        <div class="glass-card login-card">
+            <h1>Neo Chat</h1>
+            <p>Enter your username to join the conversation</p>
+            <div class="input-group">
+                <input type="text" id="username-input" placeholder="Username..." autocomplete="off">
+                <button id="join-btn">Join Chat</button>
+            </div>
+            <p id="login-error" class="error-text"></p>
+        </div>
+    </div>
+
+    <div id="chat-screen" class="screen hidden">
+        <div class="app-container">
+            <aside class="sidebar glass-card">
+                <div class="sidebar-header">
+                    <h2>Active Users</h2>
+                    <span id="user-count">0</span>
+                </div>
+                <ul id="user-list">
+                    <!-- Users injected here -->
+                </ul>
+            </aside>
+
+            <main class="chat-main glass-card">
+                <header class="chat-header">
+                    <div class="user-info">
+                        <div class="avatar" id="my-avatar">?</div>
+                        <h2 id="my-username">Username</h2>
+                    </div>
+                    <button id="logout-btn">Logout</button>
+                </header>
+
+                <div id="messages-container">
+                    <!-- Messages injected here -->
+                </div>
+
+                <form id="message-form" class="input-area">
+                    <input type="text" id="message-input" placeholder="Type a message or use /msg <user> <text>..." autocomplete="off">
+                    <button type="submit">Send</button>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

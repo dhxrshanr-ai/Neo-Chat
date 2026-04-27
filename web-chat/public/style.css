@@ -1,13 +1,13 @@
 :root {
-    --primary: #6366f1;
-    --primary-hover: #4f46e5;
-    --bg-dark: #0f172a;
-    --card-bg: rgba(30, 41, 59, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --text-main: #f8fafc;
-    --text-dim: #94a3b8;
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --bg-light: #f1f5f9;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --text-main: #0f172a;
+    --text-dim: #64748b;
     --error: #ef4444;
-    --success: #22c55e;
+    --success: #10b981;
 }
 
 * {
@@ -18,7 +18,7 @@
 }
 
 body {
-    background: radial-gradient(circle at top left, #1e1b4b, #0f172a);
+    background: radial-gradient(circle at top left, #cbd5e1, #f1f5f9);
     background-attachment: fixed;
     height: 100vh;
     color: var(--text-main);
@@ -41,11 +41,11 @@ body {
 
 .glass-card {
     background: var(--card-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 24px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15);
 }
 
 /* Login Screen */
@@ -60,7 +60,7 @@ body {
     font-size: 3rem;
     font-weight: 600;
     margin-bottom: 8px;
-    background: linear-gradient(to right, #818cf8, #c084fc);
+    background: linear-gradient(to right, #34d399, #22d3ee);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -78,11 +78,11 @@ body {
 }
 
 input {
-    background: rgba(15, 23, 42, 0.5);
+    background: rgba(255, 255, 255, 0.9);
     border: 1px solid var(--glass-border);
     border-radius: 12px;
     padding: 16px;
-    color: white;
+    color: var(--text-main);
     font-size: 1rem;
     outline: none;
     transition: border-color 0.2s;
@@ -93,20 +93,29 @@ input:focus {
 }
 
 button {
-    background: var(--primary);
-    color: white;
-    border: none;
+    background: rgba(16, 185, 129, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--primary-hover);
+    border: 1px solid rgba(16, 185, 129, 0.3);
     border-radius: 12px;
     padding: 16px;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 button:hover {
-    background: var(--primary-hover);
+    background: var(--primary);
+    color: white;
     transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+}
+
+#join-btn {
+    background: rgba(16, 185, 129, 0.8);
+    color: white;
 }
 
 .error-text {
@@ -221,8 +230,10 @@ button:hover {
 
 .message.received {
     align-self: flex-start;
-    background: rgba(255, 255, 255, 0.05);
+    background: #ffffff;
+    border: 1px solid var(--glass-border);
     border-bottom-left-radius: 4px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
 .message.sent {
@@ -233,8 +244,8 @@ button:hover {
 
 .message.private {
     align-self: center;
-    background: rgba(168, 85, 247, 0.2);
-    border: 1px solid rgba(168, 85, 247, 0.4);
+    background: rgba(6, 182, 212, 0.2);
+    border: 1px solid rgba(6, 182, 212, 0.4);
     max-width: 90%;
     text-align: center;
 }
@@ -267,7 +278,8 @@ button:hover {
     padding: 24px;
     display: flex;
     gap: 12px;
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.5);
+    border-top: 1px solid var(--glass-border);
 }
 
 .input-area input {
@@ -275,13 +287,17 @@ button:hover {
 }
 
 #logout-btn {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: var(--error);
     padding: 8px 16px;
     font-size: 0.9rem;
 }
 
 #logout-btn:hover {
     background: var(--error);
+    color: white;
+    border-color: var(--error);
 }
 
 /* Scrollbar styling */

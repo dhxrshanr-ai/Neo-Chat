@@ -1,14 +1,16 @@
-# Multithreaded Chat Application
+# Neo Chat
 
-A robust, real-time Java chat application using Socket programming and Multithreading. It supports both Command-Line (CLI) and Graphical User Interface (GUI) clients.
+A robust, real-time communication platform built with Node.js and Java. This project features a high-performance backend and a premium, modern web interface.
 
 ## 🚀 Features
-- **Multithreading:** Handles multiple simultaneous client connections.
-- **Broadcast System:** Messages sent by one client are visible to everyone.
-- **Private Messaging:** Send direct messages using `/msg <username> <message>`.
-- **Active User List:** View online users with the `/list` command.
-- **Unique Usernames:** Prevents duplicate names for accurate messaging.
-- **Dual Interface:** Choose between a sleek Swing-based GUI or a standard Console interface.
+- **Modern Web Interface:** A sleek, glassmorphic Light Mode design optimized for office environments.
+- **Advanced Glassmorphism:** Real-time backdrop-blur effects on containers and buttons for a premium feel.
+- **SQLite Persistence:** All messages are saved permanently, ensuring no data loss on server restarts.
+- **Multithreading:** Handles multiple simultaneous client connections efficiently.
+- **Broadcast System:** Real-time message distribution across all connected users.
+- **Private Messaging:** Secure direct messages using `/msg <username> <message>`.
+- **Active User List:** Real-time visibility of online teammates.
+- **Network Discovery:** Automatically displays your local IP so colleagues can join from the same network.
 
 ## 🎯 Purpose
 The primary goal of this application is to demonstrate real-time network communication and concurrency in Java. It covers:

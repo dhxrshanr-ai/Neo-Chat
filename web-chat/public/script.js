@@ -38,6 +38,34 @@ socket.on('login-success', (username) => {
     myAvatarEl.textContent = username[0].toUpperCase();
 });
 
+socket.on('history', (history) => {
+    messagesContainer.innerHTML = '';
+    history.forEach(data => {
+        // Data from DB uses different property names for private messages
+        const formattedData = {
+            type: data.type,
+            user: data.user,
+            text: data.text,
+            timestamp: new Date(data.timestamp).toLocaleTimeString(),
+            from: data.user, // for private
+            to: data.target   // for private
+        };
+
+        // Adjust type for private messages sent by me vs received
+        if (data.type === 'private') {
+            if (data.user === currentUser) {
+                formattedData.type = 'private-sent';
+            }
+        }
+
+        appendMessage(formattedData);
+    });
+    // Add a divider after history
+    if (history.length > 0) {
+        appendMessage({ type: 'server', text: '--- Chat History Loaded ---' });
+    }
+});
+
 socket.on('error-msg', (msg) => {
     loginError.textContent = msg;
     // Also show as server message if already logged in
